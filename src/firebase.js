@@ -1,25 +1,28 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-import {getFirestore} from 'firebase/firestore';
-import {getAuth} from 'firebase/auth';
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import {initializeApp} from "firebase/app";
+import {getAnalytics, isSupported} from "firebase/analytics";
+import {getFirestore} from "firebase/firestore";
+import {getAuth} from "firebase/auth";
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyDkQ5DYs8eDFPYEiIkX3WjmuGZtxVFXXxc",
-  authDomain: "adbuthabuildcon-18c1c.firebaseapp.com",
-  projectId: "adbuthabuildcon-18c1c",
-  storageBucket: "adbuthabuildcon-18c1c.firebasestorage.app",
-  messagingSenderId: "313732042200",
-  appId: "1:313732042200:web:9a4eb6b2fd1a8f48bdb6ad",
-  measurementId: "G-T0RF3PSWE0"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
-// Initialize Firebase
+console.log("Firebase Config Check:", firebaseConfig);
+
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+
+export let analytics = null;
+isSupported().then((supported) => {
+  if (supported) {
+    analytics = getAnalytics(app);
+  }
+});
+
 export const db = getFirestore(app);
 export const auth = getAuth(app);

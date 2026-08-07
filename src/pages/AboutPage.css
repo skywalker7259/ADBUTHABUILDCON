@@ -1,17 +1,68 @@
 .about-page {
   padding: 4rem 5%;
-  max-width: 1000px;
+  background-color: #f7fafc;
+  min-height: 100vh;
+}
+
+.section-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #3182ce;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.about-hero h1 {
+  font-size: 2.5rem;
+  color: #1a202c;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.about-subtitle {
+  text-align: center;
+  font-size: 1.125rem;
+  color: #4a5568;
+  max-width: 700px;
+  margin: 0 auto 4rem auto;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 900px;
   margin: 0 auto;
 }
 
-.about-page h1 {
-  font-size: 2.5rem;
-  color: #1a202c;
-  margin-bottom: 1.5rem;
+.about-text-block h2,
+.about-services-overview h2 {
+  font-size: 1.75rem;
+  color: #2d3748;
+  margin-bottom: 1rem;
 }
 
-.about-page p {
-  font-size: 1.1rem;
-  line-height: 1.6;
+.about-text-block p,
+.about-services-overview p {
+  font-size: 1.05rem;
   color: #4a5568;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.services-bullet-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.services-bullet-list li {
+  font-size: 1rem;
+  color: #2d3748;
+  font-weight: 500;
+  line-height: 1.5;
 }
